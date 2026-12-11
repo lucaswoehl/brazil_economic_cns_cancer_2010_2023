@@ -31,7 +31,7 @@ Saldanha RF, Bastos RR, Barcellos C. Microdatasus: pacote para download e pré-p
 
 1. **Data extraction (R).** Run `01a_download_fedunit_data.R`, `01b_generate_combined_file.R` and `01c_quick_combined_file_audit.R` in order. They download the SIH/SUS files for each state, combine them into a single Brazil file (`df_sihsus_brazil_original.xlsx`) and audit the combined data.
 2. **Analyses (Python).** Run scripts `02` to `04` in numerical order. The scripts were written for Google Colab: upload the input files to `/content/` (`df_sihsus_brazil_original.xlsx`, `ibge_population.xlsx`) before running. Script `04` creates `df_sihsus_brazil_costs_adjusted_2023.xlsx`, which is the input for scripts `05` to `13`. All outputs are saved directly to `/content/`.
-3. Run scripts `05` to `13` in any order wanted, as these are independent analyses and I have registered them in numerical order only for a better organization.
+3. Run scripts `05` to `13` in any order wanted, as these are independent analyses and I have registered them in numerical order only for a better overall organization.
 
 To run locally, change the `/content/` paths at the top of each script.
 
