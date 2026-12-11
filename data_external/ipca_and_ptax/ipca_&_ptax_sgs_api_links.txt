@@ -1,0 +1,5 @@
+# direct links to the brazilain central bank sgs api
+
+ipca = (https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2010&dataFinal=31/12/2023)
+
+ptax = (https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/2023&dataFinal=31/12/2023)
