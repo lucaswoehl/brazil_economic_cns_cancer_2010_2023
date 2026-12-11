@@ -2,6 +2,9 @@
 
 *Expenditure and hospitalizations for primary malignant central nervous system tumors in Brazil's public health system, 2010–2023*
 
+Click the icon below to view the publication and export its citation:
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25077923.svg)](https://doi.org/10.5281/zenodo.25077923)
+
 ~
 
 This repository has the code used to describe hospitalizations, expenditure and outcomes for primary malignant central nervous system (CNS) tumors in Brazil's Unified Health System (SUS) from 2010 to 2023. It covers data extraction from the Hospital Information System (SIH/SUS), inflation adjustment and currency conversion of expenditure, descriptive and temporal trend analyses, multivariable models of expenditure, ICU use and in-hospital mortality, and an Oaxaca-Blinder decomposition of changes in expenditure.
