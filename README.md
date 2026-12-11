@@ -2,9 +2,6 @@
 
 *Expenditure and hospitalizations for primary malignant central nervous system tumors in Brazil's public health system, 2010–2023*
 
-Click the icon below to view the publication and export its citation:
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25077923.svg)](https://doi.org/10.5281/zenodo.25077923)
 
 ~
 
