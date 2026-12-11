@@ -24,8 +24,8 @@ Saldanha RF, Bastos RR, Barcellos C. Microdatasus: pacote para download e pré-p
 
 ## Requirements
 
-- R (data extraction; required packages within codes)
-- Python 3 (all analyses; required packages within codes)
+- R (data extraction; required packages in codes)
+- Python 3 (all analyses; required packages in codes)
 
 ## How to run
 
