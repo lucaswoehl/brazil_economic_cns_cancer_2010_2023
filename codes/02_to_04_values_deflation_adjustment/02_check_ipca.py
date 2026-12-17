@@ -28,4 +28,3 @@ print("Index Dec 2023:", index.loc["2023-12-01"])
 print("Index Jan 2023:", round(index.loc["2023-01-01"], 3))
 print("Factor Jan 2023:", round(factor.loc["2023-01-01"], 4))
 print("Factor Jan 2010:", round(factor.loc["2010-01-01"], 4))
-
