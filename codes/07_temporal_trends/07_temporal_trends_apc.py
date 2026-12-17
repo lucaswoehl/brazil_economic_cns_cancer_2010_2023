@@ -19,7 +19,7 @@ min_seg = 3
 seed = 2026
 
 
-##### data preparation
+### data prep
 
 # load datasets
 
@@ -39,7 +39,7 @@ df = pd.read_excel(
 population = pd.read_excel("/content/ibge_population.xlsx")
 
 
-# define macroregions
+#macroregions
 
 region_map = {
     "AC": "north", "AP": "north", "AM": "north",
@@ -79,19 +79,6 @@ df["year"] = pd.to_datetime(
     df["DT_SAIDA"],
     errors="coerce"
 ).dt.year
-
-n_dropped = int(
-    (~df["year"].between(first_year, last_year)).sum()
-)
-
-print(
-    f"rows outside {first_year}-{last_year} "
-    f"or with invalid discharge date: {n_dropped}"
-)
-
-df = df[
-    df["year"].between(first_year, last_year)
-].copy()
 
 df["year"] = df["year"].astype(int)
 
@@ -924,4 +911,3 @@ for name, table in tables.items():
         )
     )
     print()
-
