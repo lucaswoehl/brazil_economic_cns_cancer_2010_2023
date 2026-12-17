@@ -1,24 +1,22 @@
-##### spearman correlation between utilization and expenditure , here we analyze brazil, by region and by fed unit
+##### spearman correlation between utilization and expenditure , 
+#### here we analyze brazil, by region and by fed unit
 ##### woehl
 
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-##### data preparation
+##### data prep
+#
 
 # file paths
 INPUT_PATH = "/content/df_sihsus_brazil_costs_adjusted_2023.xlsx"
 RESULTS_PATH = "/content/spearman_utilization_expenditure_results.xlsx"
 
-# cost variables 
-COST = "VAL_TOT_USD_2023"
-ICU_COST = "VAL_UTI_USD_2023"
-
-# load only the needed columns
+# loadneeded columns
 df = pd.read_excel(
     INPUT_PATH,
-    usecols=["UF", "DIAS_PERM", "UTI_MES_TO", "IDADE", "PROC_REA", COST, ICU_COST],
+    usecols=["UF", "DIAS_PERM", "UTI_MES_TO", "IDADE", "PROC_REA", "VAL_TOT_USD_2023", "VAL_UTI_USD_2023"],
 )
 
 print(f"Hospitalizations: {len(df):,}")
@@ -60,11 +58,11 @@ proc_group = (
 df["surgical"] = proc_group.eq("04")
 
 # hospitalizations with icu use
-icu = df.dropna(subset=["UTI_MES_TO", ICU_COST])
-icu = icu[(icu["UTI_MES_TO"] > 0) & (icu[ICU_COST] > 0)].copy()
+icu = df.dropna(subset=["UTI_MES_TO", "VAL_UTI_USD_2023"])
+icu = icu[(icu["UTI_MES_TO"] > 0) & (icu["VAL_UTI_USD_2023"] > 0)].copy()
 
 # icu expenditure per icu day
-icu["ICU_exp_per_day"] = icu[ICU_COST] / icu["UTI_MES_TO"]
+icu["ICU_exp_per_day"] = icu["VAL_UTI_USD_2023"] / icu["UTI_MES_TO"]
 
 print(f"Hospitalizations with ICU use: {len(icu):,}")
 
@@ -112,7 +110,7 @@ rows = []
 for scope_type, scope in SCOPES:
     for pid, x, xlabel, data in PAIRS_INDIVIDUAL:
         sub = subset(data, scope_type, scope)
-        n, rho, lo, hi = spearman_ci(sub[x], sub[COST])
+        n, rho, lo, hi = spearman_ci(sub[x], sub["VAL_TOT_USD_2023"])
 
         rows.append({
             "scope_type": scope_type,
@@ -137,7 +135,7 @@ spearman_individual = pd.DataFrame(rows)
 uf = df.groupby("UF").agg(
     n_hospitalizations=("UF", "size"),
     surgical_n=("surgical", "sum"),
-    total_expenditure_usd_2023=(COST, "sum"),
+    total_expenditure_usd_2023=("VAL_TOT_USD_2023", "sum"),
 ).reset_index()
 
 uf["Region"] = uf["UF"].map(REGION_MAP)
@@ -186,7 +184,7 @@ rows = []
 for scope_type, scope in SCOPES:
     sub = subset(icu, scope_type, scope)
 
-    n, rho, lo, hi = spearman_ci(sub["UTI_MES_TO"], sub[ICU_COST])
+    n, rho, lo, hi = spearman_ci(sub["UTI_MES_TO"], sub["VAL_UTI_USD_2023"])
     per_day = sub["ICU_exp_per_day"]
 
     rows.append({
@@ -198,8 +196,8 @@ for scope_type, scope in SCOPES:
         "ci95_high": round(hi, 4),
         "mean_icu_los_days": sub["UTI_MES_TO"].mean(),
         "median_icu_los_days": sub["UTI_MES_TO"].median(),
-        "mean_icu_expenditure_usd_2023": sub[ICU_COST].mean(),
-        "median_icu_expenditure_usd_2023": sub[ICU_COST].median(),
+        "mean_icu_expenditure_usd_2023": sub["VAL_UTI_USD_2023"].mean(),
+        "median_icu_expenditure_usd_2023": sub["VAL_UTI_USD_2023"].median(),
         "mean_icu_expenditure_per_icu_day_usd_2023": per_day.mean(),
         "median_icu_expenditure_per_icu_day_usd_2023": per_day.median(),
         "q1_icu_expenditure_per_icu_day_usd_2023": per_day.quantile(0.25),
