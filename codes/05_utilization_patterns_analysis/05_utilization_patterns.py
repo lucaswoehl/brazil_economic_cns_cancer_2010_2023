@@ -3,16 +3,16 @@
 
 import pandas as pd
 
-##### data preparation
+### data prep first
 
-# load datasets
+# datasets
 
 df = pd.read_excel("/content/df_sihsus_brazil_costs_adjusted_2023.xlsx")
 # resident population estimates by state from ibge (datasus)
 population = pd.read_excel("/content/ibge_population.xlsx")
 
-# define macroregions, here we use the classical division of macroregions in Brazil 
-# Norte, north; Nordeste, northeast; Centro-Oeste, midwest (we prefered this over 'Central-West'); Sudeste, southeast; Sul, south
+# here we use the classical division of macroregions in Brazil 
+# Norte, north; Nordeste, northeast; Centro-Oeste, midwest (we prefered this over 'Central-West' for our study); Sudeste, southeast; Sul, south
 
 region_map = {
     "AC": "north", "AP": "north", "AM": "north",
