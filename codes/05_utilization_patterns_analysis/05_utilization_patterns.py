@@ -12,7 +12,7 @@ df = pd.read_excel("/content/df_sihsus_brazil_costs_adjusted_2023.xlsx")
 population = pd.read_excel("/content/ibge_population.xlsx")
 
 # define macroregions, here we use the classical division of macroregions in Brazil 
-# Norte, north; Nordeste, northeast; Centro-Oeste, midwest (we prefered this over 'Central-West'); Sudeste, northeast; Sul, south
+# Norte, north; Nordeste, northeast; Centro-Oeste, midwest (we prefered this over 'Central-West'); Sudeste, southeast; Sul, south
 
 region_map = {
     "AC": "north", "AP": "north", "AM": "north",
@@ -34,7 +34,7 @@ region_map = {
     "PR": "south", "RS": "south", "SC": "south"
 }
 
-# prepare hospitalization data
+##prepare hospitalization data
 
 df["UF"] = df["UF"].astype("string").str.strip()
 
@@ -42,16 +42,6 @@ df["year"] = pd.to_datetime(
     df["DT_SAIDA"],
     errors="coerce"
 ).dt.year
-
-# discharges outside 2010-2023 or with invalid date are excluded, although I have excluded them by hand as well looking at the admission date
-# but better to run this again to check because SIH/SUS may have admissions registered in 2010 that happened/finished in final 2009 for example, 
-
-n_dropped = int((~df["year"].between(2010, 2023)).sum())
-print(f"rows outside 2010-2023 or with invalid discharge date: {n_dropped}")
-
-df = df.loc[
-    df["year"].between(2010, 2023)
-].copy()
 
 df["region"] = df["UF"].map(region_map)
 
