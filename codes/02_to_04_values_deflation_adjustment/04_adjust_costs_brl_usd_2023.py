@@ -1,4 +1,4 @@
-##### inflation adjustment of hospitalization costs to dec 2023 brl, conversion to 2023 usd and sensitivity analyses
+##### inflation adjustment of hospitalization expenditure to dec 2023 brl, conversion to 2023 usd and sensitivity analyses
 ##### woehl
 
 #### we generated 'df_sihsus_brazil_original.xlsx' with R code (look at codes 01a-c)
@@ -65,7 +65,7 @@ print("health factor jan 2010:", round(health_adjustment_factor.loc["2010-01-01"
 print("ptax 2023 average (brl/usd):", round(ptax_2023, 4))
 print("ptax december 2023 average (brl/usd):", round(ptax_dec_2023, 4))
 
-##### hospitalization costs
+##### hospitalization expenditure
 
 # load the original file
 df = pd.read_excel(input_path)
