@@ -1,4 +1,4 @@
-##### 2023 and december 2023 average ptax selling rate (brl per usd)
+##### overall 2023 and december 2023 average ptax selling rate (brl per usd)
 ##### woehl
 
 import pandas as pd, requests
@@ -20,7 +20,7 @@ ptax_2023 = ptax["value"].mean()
 # arithmetic mean of the business days of december 2023
 ptax_dec_2023 = ptax.loc[ptax["date"].dt.month == 12, "value"].mean()
 
-# to check once more
+####
 print("Business days:", len(ptax))
 print("First day:", ptax["date"].min().date(), "| Last day:", ptax["date"].max().date())
 print("2023 average PTAX selling rate (BRL/USD):", round(ptax_2023, 4))
