@@ -8,14 +8,9 @@ OUT_DIR = '/content/'
 
 ##### data prep
 
-
-
 df_ = pd.read_excel('/content/df_sihsus_brazil_costs_adjusted_2023.xlsx')
 # resident population estimates by state from ibge (datasus)
 df_pop = pd.read_excel('/content/ibge_population.xlsx')
-
-
-
 
 
 df_pop['UF'] = df_pop['UF'].astype(str).str.strip()
@@ -29,6 +24,7 @@ df_pop['total'] = 'brazil'
 
 
 
+###ICD 10th edition -- https://www.who.int/publications/m/item/icd-10-updates-2004 more info here and suppl tables
 
 codes = ['C70', 'C71', 'C72', 'C700', 'C701', 'C709']
 codes += ['C71' + str(i) for i in range(10)]
@@ -141,9 +137,7 @@ def calc(geo_col):
     return out.round(2)
 
 
-##### results
-
-# total period and by year
+##### #
 
 for geo_col, name in [('total', 'proc_total'), ('year', 'proc_year')]:
     table = calc(geo_col)
