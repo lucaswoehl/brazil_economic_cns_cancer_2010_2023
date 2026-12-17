@@ -18,7 +18,7 @@ All data are public.
 | IBGE | Resident population estimates by state and year (`ibge_population.xlsx`) | IBGE / DATASUS |
 | Banco Central do Brasil | IPCA, monthly change (SGS 433) | SGS API, downloaded by the scripts |
 | Banco Central do Brasil | IPCA health and personal care (SGS 1641) | SGS website, CSV export (`STP-*.csv`) |
-| Banco Central do Brasil | PTAX selling rate, BRL per USD (SGS 1) | SGS API, downloaded by the scripts |
+| Banco Central do Brasil | PTAX selling rate, BRL per USD | SGS API, downloaded by the scripts |
 
 Saldanha RF, Bastos RR, Barcellos C. Microdatasus: pacote para download e pré-processamento de microdados do Departamento de Informática do SUS (DATASUS). *Cad Saúde Pública*. 2019;35(9):e00032419. https://doi.org/10.1590/0102-311X00032419 
 
