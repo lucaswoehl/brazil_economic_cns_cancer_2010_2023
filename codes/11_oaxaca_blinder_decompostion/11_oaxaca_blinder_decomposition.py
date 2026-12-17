@@ -28,7 +28,7 @@ df.columns = [str(col).strip().lower() for col in df.columns]
 
 
 date_col = "dt_saida"
-cost_col = "val_tot_usd_2023"
+reimb_col = "val_tot_usd_2023"
 age_col = "idade"
 sex_col = "sexo"
 diagnosis_col = "diag_princ"
@@ -39,7 +39,7 @@ uf_col = "uf"
 df["discharge_date"] = pd.to_datetime(df[date_col], errors="coerce", dayfirst=True)
 df["year"] = df["discharge_date"].dt.year
 
-df["reimbursement"] = pd.to_numeric(df[cost_col], errors="coerce")
+df["reimbursement"] = pd.to_numeric(df[reimb_col], errors="coerce") 
 df["age"] = pd.to_numeric(df[age_col], errors="coerce")
 
 for col in [sex_col, diagnosis_col, procedure_col, uf_col]:
@@ -98,13 +98,13 @@ def classify_procedure(value):
     if not value:
         return np.nan
 
-    first_digit = value[0]
+    group = value.zfill(10)[:2]
 
-    if first_digit == "2":
+    if group == "02":
         return "diagnostic"
-    if first_digit == "3":
+    if group == "03":
         return "clinical"
-    if first_digit in ["4", "5"]:
+    if group in ["04", "05"]:
         return "surgical/transplant"
     return np.nan
 
