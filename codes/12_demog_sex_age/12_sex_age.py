@@ -17,12 +17,12 @@ codes += ['C71' + str(i) for i in range(10)]
 codes += ['C72' + str(i) for i in range(10)]
 codes += ['C751', 'C752', 'C753']
 
-# keep all cns cancers as primary diagnosis
+
 d = df_.copy()
 d['code'] = d['DIAG_PRINC'].astype(str).str.strip()
 d = d[d['code'].isin(codes)].copy()
 
-# helper columns
+##
 d['year'] = pd.to_datetime(d['DT_SAIDA']).dt.year
 d['icu'] = (d['UTI_MES_TO'] > 0).astype(int)
 d['icu_los'] = d['UTI_MES_TO'].where(d['UTI_MES_TO'] > 0)
@@ -59,7 +59,7 @@ def calc(keys):
     out['mortality'] = out['deaths'] / out['hosp'] * 100
     return out.round(2)
 
-# total period and by year
+# total demo and by year
 for keys, name in [([], 'demo_total'), (['year'], 'demo_year')]:
     table = calc(keys)
     table.to_excel('/content/' + name + '.xlsx', index=False)
@@ -87,7 +87,7 @@ def calc_age(keys):
 
 
 
-# # total period and by year
+# # total period age and annual
 for keys, name in [([], 'age_total'), (['year'], 'age_year')]:
     table = calc_age(keys)
     table.to_excel('/content/' + name + '.xlsx', index=False)
