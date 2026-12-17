@@ -3,6 +3,8 @@
 
 import pandas as pd
 
+# the reference is ICD 10th edition -- https://www.who.int/publications/m/item/icd-10-updates-2004 more info here
+
 ##### data prep
 
 # regions
