@@ -64,8 +64,7 @@ Fabio Y. Moraes, MD, PhD (https://orcid.org/0000-0003-3407-9215)
 
 ## Acknowledgments
 
-In recognition of all patients affected by cancers and their families.
-
+Dedicated to all individuals affected by cancer and to the families who stand beside them.
 
 ## ~
 
