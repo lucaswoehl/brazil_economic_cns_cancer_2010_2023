@@ -5,7 +5,7 @@ import pandas as pd
 
 ##### data prep
 
-# states grouped into regions
+# regions
 region_map = {
     'AC': 'north', 'AP': 'north', 'AM': 'north', 'PA': 'north', 'RO': 'north', 'RR': 'north', 'TO': 'north',
     'AL': 'northeast', 'BA': 'northeast', 'CE': 'northeast', 'MA': 'northeast', 'PB': 'northeast',
@@ -29,13 +29,13 @@ df_pop['uf'] = df_pop['UF']
 df_pop['region'] = df_pop['uf'].map(region_map)
 df_pop['total'] = 'brazil'
 
-# cns codes from the supplementary table, without the dot, including the 3 character codes
+# cns codes 
 codes = ['C70', 'C71', 'C72', 'C700', 'C701', 'C709']
 codes += ['C71' + str(i) for i in range(10)]
 codes += ['C72' + str(i) for i in range(10)]
 codes += ['C751', 'C752', 'C753']
 
-# keep all cns cancers as primary diagnosis
+
 d = df_.copy()
 d['code'] = d['DIAG_PRINC'].astype(str).str.strip()
 d = d[d['code'].isin(codes)].copy()
@@ -59,7 +59,7 @@ def q1(x):
 def q3(x):
     return x.quantile(0.75)
 
-# indicators for one diagnosis grouping and one geographic level
+##
 def calc(data, dx_col, geo_col):
     out = data.groupby([dx_col, geo_col]).agg(
         hosp=('code', 'size'),
@@ -111,6 +111,8 @@ def calc(data, dx_col, geo_col):
 d_specific = d[d['code'].str.len() == 4]
 
 # general analysis (c70, c71, c72, c75) uses all hospitalizations
+
+
 ##
 for dx_col, dx_name, data in [('group', 'group', d), ('code', 'code', d_specific)]:
     for geo_col, geo_name in [('total', 'total'), ('year', 'year'), ('region', 'region'), ('uf', 'state')]:
