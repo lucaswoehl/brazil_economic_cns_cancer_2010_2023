@@ -58,12 +58,12 @@ for col in ["sexo", "diag_princ"]:
 df["dt_saida"] = pd.to_datetime(df["dt_saida"], errors="coerce")
 df["discharge_year"] = df["dt_saida"].dt.year
 
-# procedure category = first digit of proc_rea
+# here I use again procedure category = first digit of proc_rea
 procedure = (
     df["proc_rea"].astype("string").str.strip()
     .str.replace(r"\.0$", "", regex=True).replace("", pd.NA)
 )
-df["procedure_category"] = procedure.str[0]
+df["procedure_category"] = procedure.str.zfill(10).str[:2].str.lstrip("0")
 
 # hospital identifier = cnes (7 digits, zero-padded), used only for clustering
 cnes = (
