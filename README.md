@@ -1,6 +1,6 @@
 # brazil_economic_cns_cancer_2010_2023
 
-*Expenditure and hospitalizations for primary malignant central nervous system tumors in Brazil's public health system, 2010–2023*
+*Estimating economic burden and hospitalizations of primary malignant CNS cancers in Brazil's public healthcare system from 2010 to 2023*
 
 Zenodo publication:
 
